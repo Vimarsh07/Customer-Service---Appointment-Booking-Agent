@@ -12,4 +12,5 @@ export class ToolsService {
   async cancel_lesson(args: { appointmentId: number }) {
     return this.booking.cancel(args.appointmentId);
   }
+  async search_faq(args: { query: string; topK?: number }) { return this.faq.search(args.query, args.topK ?? 5); }
 }

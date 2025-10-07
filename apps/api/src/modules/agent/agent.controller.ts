@@ -12,6 +12,10 @@ export class AgentController {
     const tools = [
       { type: 'function', function: { name: 'schedule_lesson', parameters: { type: 'object', properties: { studentId: { type: 'number' }, instructorId: { type: 'number' }, startAt: { type: 'string' }, endAt: { type: 'string' } }, required: ['studentId','instructorId','startAt','endAt'] } } },
       { type: 'function', function: { name: 'cancel_lesson',   parameters: { type: 'object', properties: { appointmentId: { type: 'number' } }, required: ['appointmentId'] } } },
+      { type: 'function', function: {
+      name: 'search_faq',
+      parameters: { type:'object', properties:{ query:{type:'string'}, topK:{type:'number'} }, required:['query'] }
+  }},
     ];
 
     const res = await this.llm.chat(system, body.message, tools);
